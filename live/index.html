@@ -88,6 +88,12 @@
   .contact a{color:var(--text);text-decoration:none;font-weight:700;font-size:clamp(14px,1.15vw,22px)}
   .contact span{color:var(--muted);font-size:clamp(12px,.9vw,16px)}
 
+  /* ---------- gtamoyka.uz bosh sahifasiga joylash (?embed=1) ---------- */
+  body.embed{min-height:0;padding:0;background:transparent}
+  body.embed header,body.embed .contact{display:none}
+  body.embed main{flex:none}
+  body.embed .big{font-size:clamp(48px,5vw,92px)}
+
   @media (max-width:900px){
     main{grid-template-columns:1fr;align-content:start;flex:none}
     .contact{margin-top:0}
@@ -129,6 +135,8 @@
 </main>
 
 <script>
+const EMBED = new URLSearchParams(location.search).has("embed");
+if (EMBED) document.body.classList.add("embed");
 /* Ma'lumot manbai: gtamoyka.uz sahifasida — Railway'dagi relay server;
    relay serverning o'zida ochilsa — o'sha manzil. */
 const RELAY_URL = "https://web-production-126285bc.up.railway.app";
@@ -235,6 +243,15 @@ function refreshFrames(){
     next.src = `${RELAY}/api/kadr/${encodeURIComponent(el.dataset.cam)}.jpg?v=${VIEWER}&t=${Date.now()}`;
   });
 }
+
+/* Bosh sahifadagi iframe balandligini sahifa mazmuniga moslash */
+let lastH = 0;
+function reportHeight(){
+  if (!EMBED || window.parent === window) return;
+  const h = Math.ceil(document.querySelector("main").getBoundingClientRect().height);
+  if (h && Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ gtaLiveHeight: h }, "*"); }
+}
+if (EMBED) { new ResizeObserver(reportHeight).observe(document.querySelector("main")); setInterval(reportHeight, 1500); }
 
 document.getElementById("fs").onclick = () => {
   const d = document.documentElement;

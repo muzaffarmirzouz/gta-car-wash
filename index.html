@@ -314,6 +314,15 @@
   .price-note{margin-top:26px; color:var(--muted); font-size:13.5px; text-align:center;}
 
   /* ---------- live section ---------- */
+  /* ---------- Bokslar hozir (jonli holat) ---------- */
+  .nav-bays{display:inline-flex; align-items:center; gap:7px; color:var(--text) !important;}
+  .bays-section{background:radial-gradient(ellipse at top, rgba(255,204,0,0.06), transparent 65%);}
+  .bays-frame{position:relative; border-radius:var(--radius); overflow:hidden; background:var(--surface);
+    border:1px solid var(--line); min-height:320px;}
+  .bays-frame iframe{display:block; width:100%; height:560px; border:0; background:transparent; transition:height .2s ease;}
+  @media (max-width:900px){ .bays-frame iframe{height:900px;} }
+  .bays-actions{display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-top:16px;}
+  .bays-note{color:var(--muted); font-size:13.5px;}
   .live-section{background:radial-gradient(ellipse at top, rgba(255,204,0,0.05), transparent 60%);}
   .live-dual-grid{
     display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:880px; margin:0 auto;
@@ -526,6 +535,7 @@
       </div>
     </a>
     <nav class="nav-links">
+      <a href="#bokslar" class="nav-bays"><span class="live-dot"></span> <span data-i18n="nav.bays">Bokslar hozir</span></a>
       <a href="#services" data-i18n="nav.services">Xizmatlar</a>
       <a href="#price" data-i18n="nav.price">Narxlar</a>
       <a href="#live" data-i18n="nav.live">Jonli efir</a>
@@ -596,6 +606,25 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="pad bays-section" id="bokslar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" data-i18n="bays.kicker">Bokslar hozir</p>
+      <h2 data-i18n="bays.title">Navbat bormi? Jonli ko'ring</h2>
+      <p data-i18n="bays.sub">Kamera bokslarimizni o'zi kuzatadi: qaysi boks band, qaysi biri bo'sh, mashina qancha vaqtdan beri yuvilayotgani va bugun nechta mashina yuvilgani — hammasi real vaqtda.</p>
+    </div>
+    <div class="bays-frame reveal">
+      <iframe id="baysFrame" src="/live/?embed=1" title="GTA Avtomoyka — bokslar jonli holati" loading="lazy"></iframe>
+    </div>
+    <div class="bays-actions">
+      <span class="bays-note" data-i18n="bays.note">Ma'lumot har 2 soniyada yangilanadi.</span>
+      <a class="btn btn-primary btn-sm" href="/live/" target="_blank" rel="noopener"><span data-i18n="bays.open">To'liq ekranda ochish ↗</span></a>
     </div>
   </div>
 </section>
@@ -828,7 +857,15 @@ var translations = {
       "services": "Xizmatlar",
       "price": "Narxlar",
       "live": "Jonli efir",
-      "location": "Manzil"
+      "location": "Manzil",
+      "bays": "Bokslar hozir"
+    },
+    "bays": {
+      "kicker": "Bokslar hozir",
+      "title": "Navbat bormi? Jonli ko'ring",
+      "sub": "Kamera bokslarimizni o'zi kuzatadi: qaysi boks band, qaysi biri bo'sh, mashina qancha vaqtdan beri yuvilayotgani va bugun nechta mashina yuvilgani — hammasi real vaqtda.",
+      "note": "Ma'lumot har 2 soniyada yangilanadi.",
+      "open": "To'liq ekranda ochish ↗"
     },
     "live": {
       "kicker": "Jonli efir",
@@ -912,7 +949,15 @@ var translations = {
       "services": "Услуги",
       "price": "Цены",
       "live": "Прямой эфир",
-      "location": "Адрес"
+      "location": "Адрес",
+      "bays": "Боксы сейчас"
+    },
+    "bays": {
+      "kicker": "Боксы сейчас",
+      "title": "Есть очередь? Смотрите вживую",
+      "sub": "Камера сама следит за боксами: какой занят, какой свободен, сколько уже моется машина и сколько машин помыто сегодня — всё в реальном времени.",
+      "note": "Данные обновляются каждые 2 секунды.",
+      "open": "Открыть на весь экран ↗"
     },
     "live": {
       "kicker": "Прямой эфир",
@@ -996,7 +1041,15 @@ var translations = {
       "services": "Services",
       "price": "Pricing",
       "live": "Live stream",
-      "location": "Location"
+      "location": "Location",
+      "bays": "Bays now"
+    },
+    "bays": {
+      "kicker": "Bays now",
+      "title": "Is there a queue? Watch live",
+      "sub": "Our camera watches the wash bays itself: which bay is busy, which is free, how long the car has been washing and how many cars were washed today — all in real time.",
+      "note": "Updates every 2 seconds.",
+      "open": "Open full screen ↗"
     },
     "live": {
       "kicker": "Live stream",
@@ -1150,5 +1203,13 @@ var translations = {
 })();
 </script>
 
+<script>
+/* "Bokslar hozir" iframe balandligi ichidagi sahifa o'lchamiga moslanadi */
+window.addEventListener("message", function(e){
+  if (e.origin !== location.origin || !e.data || !e.data.gtaLiveHeight) return;
+  var f = document.getElementById("baysFrame");
+  if (f) f.style.height = Math.min(1800, Math.max(240, e.data.gtaLiveHeight)) + "px";
+});
+</script>
 </body>
 </html>
