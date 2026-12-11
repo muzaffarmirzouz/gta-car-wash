@@ -74,6 +74,11 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.3vw,26px)}
   .k{font:700 clamp(10px,.75vw,14px)/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
   .big{font:900 clamp(56px,6.4vw,128px)/.95 'Unbounded',sans-serif;color:var(--yellow);margin-top:10px;font-variant-numeric:tabular-nums}
+  .wait.ok .big{color:var(--green)}
+  .wsub{margin-top:10px;color:var(--muted);font-weight:600;font-size:clamp(13px,1vw,19px)}
+  .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    text-align:center;padding:20px;color:var(--muted);font-weight:600;font-size:clamp(14px,1.2vw,22px)}
+  .placeholder i{width:14px;height:14px;border-radius:50%;background:var(--yellow);animation:pulse 1.4s infinite}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
   .mid{font:800 clamp(28px,2.6vw,52px)/1 'Unbounded',sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
   .mid small{font-size:.45em;color:var(--muted);font-weight:700}
@@ -116,11 +121,12 @@
 </header>
 
 <main>
-  <section class="cams" id="cams"></section>
+  <section class="cams" id="cams"><div class="cam placeholder"><i></i>Kamera ulanmoqda…</div></section>
   <aside>
-    <div class="card">
-      <div class="k">Bugun yuvildi</div>
-      <div class="big" id="today">–</div>
+    <div class="card wait" id="waitCard">
+      <div class="k">Kutish vaqti</div>
+      <div class="big" id="wait">–</div>
+      <div class="wsub" id="waitSub">Ma'lumot yuklanmoqda…</div>
     </div>
     <div class="row2">
       <div class="card"><div class="k">Bo'sh boks</div><div class="mid" id="free">–</div></div>
@@ -187,7 +193,8 @@ function online(){ return state && state.yosh !== null && state.yosh + (Date.now
 function draw(){
   const now = new Date();
   document.getElementById("clock").textContent = `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
-  if (!state) return;
+  renderWait();
+  if (!state || !state.postlar) return;
   const drift = (Date.now() - stateAt) / 1000;
   const live = online();
   const posts = state.postlar || [];
@@ -218,8 +225,31 @@ function draw(){
   }).join("");
 }
 
+/* Kutish vaqti: bo'sh boks bo'lsa — navbatsiz; bo'lmasa o'rtacha yuvish vaqti
+   bo'yicha eng tez bo'shaydigan boksgacha taxminiy daqiqa. */
+function renderWait(){
+  const card = document.getElementById("waitCard");
+  const val = document.getElementById("wait"), sub = document.getElementById("waitSub");
+  if (!state || !state.postlar || !online()) {
+    card.classList.remove("ok"); val.textContent = "–";
+    sub.textContent = state && state.postlar ? "Kamera vaqtincha ulanmagan" : "Ma'lumot yuklanmoqda…";
+    return;
+  }
+  const drift = (Date.now() - stateAt) / 1000;
+  const posts = state.postlar.filter(p => p.online);
+  if (posts.some(p => !p.band)) {
+    card.classList.add("ok"); val.textContent = "0 daq"; sub.textContent = "Bo'sh boks bor — navbatsiz kiring!";
+    return;
+  }
+  card.classList.remove("ok");
+  const avg = (state.ortacha_daqiqa || 25) * 60;
+  const left = Math.min(...posts.map(p => avg - (p.soniya + drift)));
+  if (!posts.length) { val.textContent = "–"; sub.textContent = "Ma'lumot yo'q"; }
+  else if (left <= 120) { val.textContent = "Tez orada"; sub.textContent = "Boks bo'shab qolay deb turibdi"; }
+  else { val.textContent = `~${Math.round(left / 60)} daq`; sub.textContent = "Barcha bokslar band — taxminiy kutish"; }
+}
+
 function renderStats(){
-  document.getElementById("today").textContent = state.bugun ?? "–";
   document.getElementById("free").innerHTML = `${state.bosh}<small> / ${state.jami_boks}</small>`;
   document.getElementById("avg").innerHTML = state.ortacha_daqiqa ? `${state.ortacha_daqiqa}<small> daq</small>` : "–";
 }
