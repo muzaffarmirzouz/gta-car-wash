@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA Avtomoyka — jonli: bokslar hozir</title>
+<meta name="description" content="GTA Avtomoyka, Namangan: bokslar band yoki bo'shligini, yuvish vaqtini va bugun nechta mashina yuvilganini jonli kuzating.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Golos+Text:wght@500;600;700&family=JetBrains+Mono:wght@700&display=swap">
+<style>
+  :root{
+    --ink:#050505; --surface:#0e0e0e; --surface-2:#171717; --line:rgba(255,255,255,.09);
+    --text:#f6f5f0; --muted:#a7a39a; --yellow:#ffcc00; --green:#34d872; --live:#ff3b30;
+    --gap:clamp(10px,1.2vw,22px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ink);color:var(--text);
+    font-family:'Golos Text',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  body{display:flex;flex-direction:column;min-height:100vh;padding:var(--gap);gap:var(--gap)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .display{font-family:'Unbounded','Golos Text',sans-serif}
+
+  /* ---------- yuqori qator ---------- */
+  header{display:flex;align-items:center;gap:clamp(10px,1.4vw,24px)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .mark{width:clamp(38px,3.2vw,60px);height:clamp(38px,3.2vw,60px);border-radius:12px;background:var(--yellow);color:#0a0a08;
+    display:grid;place-items:center;font:900 clamp(14px,1.2vw,22px)/1 'Unbounded',sans-serif}
+  .brand b{display:block;font:800 clamp(16px,1.5vw,28px)/1.05 'Unbounded',sans-serif;letter-spacing:.02em}
+  .brand small{display:block;color:var(--muted);font-size:clamp(11px,.85vw,15px);margin-top:3px}
+  .live{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,59,48,.14);
+    color:#ff8a82;font:700 clamp(11px,.8vw,14px)/1 'JetBrains Mono',monospace;letter-spacing:.12em}
+  .live i{width:9px;height:9px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}100%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}
+  .spacer{flex:1}
+  .clock{font-size:clamp(22px,2.4vw,46px);font-weight:700;letter-spacing:.04em}
+  .fs{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:12px;padding:10px 14px;
+    font:600 13px/1 'Golos Text',sans-serif;cursor:pointer}
+  :fullscreen .fs{display:none}
+
+  /* ---------- asosiy qism ---------- */
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,520px);gap:var(--gap);min-height:0}
+  .cams{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
+  .cam{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+  .cam img{display:block;width:100%;height:auto}
+  .ov{position:absolute;inset:0;pointer-events:none}
+  .roi{position:absolute;border:3px solid var(--c);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+  .roi.busy{--c:var(--yellow)} .roi.free{--c:var(--green)} .roi.off{--c:#777}
+  .tag{position:absolute;left:-3px;bottom:100%;margin-bottom:6px;background:var(--c);color:#0a0a08;border-radius:8px;
+    padding:clamp(4px,.4vw,8px) clamp(8px,.7vw,14px);white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  .roi.top .tag{bottom:auto;top:6px;left:6px;margin:0}
+  .tag small{display:block;font:800 clamp(9px,.65vw,13px)/1.1 'Golos Text',sans-serif;letter-spacing:.08em;opacity:.75}
+  .tag b{display:block;font:900 clamp(12px,1.05vw,22px)/1.1 'Unbounded',sans-serif;letter-spacing:.02em}
+  .timer{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;border-radius:6px;
+    padding:4px 8px;font-size:clamp(12px,1vw,20px);font-weight:700}
+  .veh{position:absolute;border:2px dashed rgba(255,255,255,.55);border-radius:6px}
+  .plate{display:inline-flex;align-items:stretch;background:#fff;color:#111;border:2px solid #111;border-radius:6px;
+    font:800 clamp(14px,1.25vw,26px)/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
+  .plate .rg{padding:.28em .35em;border-right:2px solid #111}
+  .plate .nm{padding:.28em .45em}
+  .plate .uz{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 .3em;gap:2px}
+  .plate .flag{width:1em;height:.62em;border-radius:1px;
+    background:linear-gradient(#0099b5 0 33%,#ce1126 33% 36%,#fff 36% 64%,#ce1126 64% 67%,#1eb53a 67%)}
+  .plate .uz i{font:800 .38em/1 Arial,sans-serif;font-style:normal;color:#0099b5}
+  .roi .plate{position:absolute;right:6px;bottom:6px;font-size:clamp(11px,.95vw,20px);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  .bx .plate{margin-top:8px}
+  .offline{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;
+    background:rgba(5,5,5,.72);backdrop-filter:blur(3px);font-weight:600;font-size:clamp(14px,1.2vw,22px);color:var(--muted)}
+  .offline.show{display:flex}
+
+  /* ---------- o'ng panel ---------- */
+  aside{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.3vw,26px)}
+  .k{font:700 clamp(10px,.75vw,14px)/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .big{font:900 clamp(56px,6.4vw,128px)/.95 'Unbounded',sans-serif;color:var(--yellow);margin-top:10px;font-variant-numeric:tabular-nums}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .mid{font:800 clamp(28px,2.6vw,52px)/1 'Unbounded',sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
+  .mid small{font-size:.45em;color:var(--muted);font-weight:700}
+  .boxes{display:flex;flex-direction:column;gap:var(--gap)}
+  .bx{display:flex;align-items:center;justify-content:space-between;gap:12px;border-left:6px solid var(--c)}
+  .bx.busy{--c:var(--yellow)} .bx.free{--c:var(--green)} .bx.off{--c:#777}
+  .bx .n{font:800 clamp(16px,1.3vw,26px)/1.1 'Unbounded',sans-serif}
+  .bx .s{margin-top:5px;font-weight:700;font-size:clamp(12px,.95vw,18px);color:var(--c)}
+  .bx .t{font-size:clamp(26px,2.4vw,48px);font-weight:700}
+  .bx.free .t{font-size:clamp(13px,1vw,18px);color:var(--muted);font-family:'Golos Text',sans-serif;text-align:right;max-width:14ch}
+  .contact{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .contact a{color:var(--text);text-decoration:none;font-weight:700;font-size:clamp(14px,1.15vw,22px)}
+  .contact span{color:var(--muted);font-size:clamp(12px,.9vw,16px)}
+
+  @media (max-width:900px){
+    main{grid-template-columns:1fr;align-content:start;flex:none}
+    .contact{margin-top:0}
+    .clock{font-size:20px}
+    .fs{display:none}
+    header .live{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://gtamoyka.uz/">
+    <div class="mark">GTA</div>
+    <div><b>GTA AVTOMOYKA</b><small>Namangan · bokslar hozir</small></div>
+  </a>
+  <span class="live"><i></i>JONLI</span>
+  <div class="spacer"></div>
+  <div class="clock mono" id="clock">--:--:--</div>
+  <button class="fs" id="fs">⛶ To'liq ekran</button>
+</header>
+
+<main>
+  <section class="cams" id="cams"></section>
+  <aside>
+    <div class="card">
+      <div class="k">Bugun yuvildi</div>
+      <div class="big" id="today">–</div>
+    </div>
+    <div class="row2">
+      <div class="card"><div class="k">Bo'sh boks</div><div class="mid" id="free">–</div></div>
+      <div class="card"><div class="k">O'rtacha yuvish</div><div class="mid" id="avg">–</div></div>
+    </div>
+    <div class="boxes" id="boxes"></div>
+    <div class="card contact">
+      <a href="tel:+998990498080">📞 +998 99 049 80 80</a>
+      <span>gtamoyka.uz</span>
+    </div>
+  </aside>
+</main>
+
+<script>
+/* Ma'lumot manbai: gtamoyka.uz sahifasida — Railway'dagi relay server;
+   relay serverning o'zida ochilsa — o'sha manzil. */
+const RELAY_URL = "https://web-production-126285bc.up.railway.app";
+const RELAY = /^https?:\/\//.test(RELAY_URL) && !location.hostname.endsWith(".railway.app")
+  ? RELAY_URL.replace(/\/+$/, "") : location.origin;
+
+let VIEWER = "";
+try { VIEWER = sessionStorage.getItem("v") || ""; } catch (e) {}
+if (!VIEWER) { VIEWER = Math.random().toString(36).slice(2, 12); try { sessionStorage.setItem("v", VIEWER); } catch (e) {} }
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = v => (v * 100).toFixed(3) + "%";
+const two = x => String(x).padStart(2, "0");
+function timer(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h ? `${h}:${two(m)}:${two(s)}` : `${two(m)}:${two(s)}`;
+}
+function plateHtml(p){
+  if (!p) return "";
+  const rg = p.slice(0, 2);
+  let rest = p.slice(2);
+  if (/^[A-Z]\d{3}[A-Z]{2}$/.test(rest)) rest = `${rest[0]} ${rest.slice(1,4)} ${rest.slice(4)}`;
+  else if (/^\d{3}[A-Z]{3}$/.test(rest)) rest = `${rest.slice(0,3)} ${rest.slice(3)}`;
+  return `<span class="plate"><span class="rg">${esc(rg)}</span><span class="nm">${esc(rest)}</span>
+    <span class="uz"><span class="flag"></span><i>UZ</i></span></span>`;
+}
+function boxNo(post){ const m = String(post).match(/\d+/); return m ? `${m[0]}-BOKS` : String(post).toUpperCase(); }
+
+let state = null, stateAt = 0;
+
+function buildCams(){
+  const el = document.getElementById("cams");
+  const key = (state.kameralar || []).join("|");
+  if (el.dataset.k === key) return;
+  el.dataset.k = key;
+  el.innerHTML = (state.kameralar || []).map(c => `
+    <div class="cam" data-cam="${esc(c)}">
+      <img alt="Avtomoyka bokslari — jonli kamera" data-img>
+      <div class="ov" data-ov></div>
+      <div class="offline" data-off>Kamera vaqtincha ulanmagan. Birozdan keyin qayta ko'rinadi.</div>
+    </div>`).join("");
+  refreshFrames();
+}
+
+function online(){ return state && state.yosh !== null && state.yosh + (Date.now() - stateAt) / 1000 < 45; }
+
+function draw(){
+  const now = new Date();
+  document.getElementById("clock").textContent = `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`;
+  if (!state) return;
+  const drift = (Date.now() - stateAt) / 1000;
+  const live = online();
+  const posts = state.postlar || [];
+
+  document.querySelectorAll(".cam").forEach(el => {
+    const mine = posts.filter(p => p.cam === el.dataset.cam);
+    el.querySelector("[data-off]").classList.toggle("show", !live);
+    el.querySelector("[data-ov]").innerHTML = live ? mine.map(p => {
+      const [x, y, w, h] = p.roi;
+      const cls = !p.online ? "off" : p.band ? "busy" : "free";
+      const st = !p.online ? "OFLAYN" : p.band ? "YUVILMOQDA" : "BO'SH";
+      const veh = p.band ? (p.qutilar || []).map(([a, b, c, d]) =>
+        `<div class="veh" style="left:${pct(a)};top:${pct(b)};width:${pct(c - a)};height:${pct(d - b)}"></div>`).join("") : "";
+      return `${veh}<div class="roi ${cls} ${y < 0.12 ? "top" : ""}" style="left:${pct(x)};top:${pct(y)};width:${pct(w)};height:${pct(h)}">
+        <div class="tag"><small>${esc(boxNo(p.post))}</small><b>${st}</b></div>
+        ${p.band ? `<div class="timer mono">${timer(p.soniya + drift)}</div>` : ""}
+        ${p.band && p.raqam ? plateHtml(p.raqam) : ""}</div>`;
+    }).join("") : "";
+  });
+
+  document.getElementById("boxes").innerHTML = posts.map(p => {
+    const cls = !live || !p.online ? "off" : p.band ? "busy" : "free";
+    const st = !live || !p.online ? "Ma'lumot yo'q" : p.band ? "Yuvilmoqda" : "Bo'sh";
+    const right = cls === "busy" ? `<div class="t mono">${timer(p.soniya + drift)}</div>`
+      : cls === "free" ? `<div class="t">Navbatsiz kiring!</div>` : "";
+    const plate = cls === "busy" && p.raqam ? `<div>${plateHtml(p.raqam)}</div>` : "";
+    return `<div class="card bx ${cls}"><div><div class="n">${esc(boxNo(p.post))}</div><div class="s">${st}</div>${plate}</div>${right}</div>`;
+  }).join("");
+}
+
+function renderStats(){
+  document.getElementById("today").textContent = state.bugun ?? "–";
+  document.getElementById("free").innerHTML = `${state.bosh}<small> / ${state.jami_boks}</small>`;
+  document.getElementById("avg").innerHTML = state.ortacha_daqiqa ? `${state.ortacha_daqiqa}<small> daq</small>` : "–";
+}
+
+async function poll(){
+  try {
+    const r = await fetch(`${RELAY}/api/holat?v=${VIEWER}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    state = await r.json(); stateAt = Date.now();
+    if (state.postlar) { buildCams(); renderStats(); }
+    draw();
+  } catch (e) { /* keyingi urinish */ }
+}
+
+function refreshFrames(){
+  if (!state || document.hidden) return;
+  document.querySelectorAll(".cam").forEach(el => {
+    const img = el.querySelector("[data-img]");
+    const next = new Image();
+    next.onload = () => { img.src = next.src; };
+    next.src = `${RELAY}/api/kadr/${encodeURIComponent(el.dataset.cam)}.jpg?v=${VIEWER}&t=${Date.now()}`;
+  });
+}
+
+document.getElementById("fs").onclick = () => {
+  const d = document.documentElement;
+  (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d);
+};
+
+poll();
+setInterval(poll, 2000);
+setInterval(refreshFrames, 2500);
+setInterval(draw, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { poll(); refreshFrames(); } });
+</script>
+</body>
+</html>
