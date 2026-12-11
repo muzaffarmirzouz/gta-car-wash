@@ -27,20 +27,20 @@
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
   .mark{width:clamp(38px,3.2vw,60px);height:clamp(38px,3.2vw,60px);border-radius:12px;background:var(--yellow);color:#0a0a08;
     display:grid;place-items:center;font:900 clamp(14px,1.2vw,22px)/1 'Unbounded',sans-serif}
-  .brand b{display:block;font:800 clamp(16px,1.5vw,28px)/1.05 'Unbounded',sans-serif;letter-spacing:.02em}
+  .brand b{display:block;font:800 clamp(15px,1.1vw,22px)/1.05 'Unbounded',sans-serif;letter-spacing:.02em}
   .brand small{display:block;color:var(--muted);font-size:clamp(11px,.85vw,15px);margin-top:3px}
   .live{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,59,48,.14);
     color:#ff8a82;font:700 clamp(11px,.8vw,14px)/1 'JetBrains Mono',monospace;letter-spacing:.12em}
   .live i{width:9px;height:9px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}100%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}
   .spacer{flex:1}
-  .clock{font-size:clamp(22px,2.4vw,46px);font-weight:700;letter-spacing:.04em}
+  .clock{font-size:clamp(18px,1.6vw,30px);font-weight:700;letter-spacing:.04em}
   .fs{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:12px;padding:10px 14px;
     font:600 13px/1 'Golos Text',sans-serif;cursor:pointer}
   :fullscreen .fs{display:none}
 
   /* ---------- asosiy qism ---------- */
-  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,520px);gap:var(--gap);min-height:0}
+  main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,22vw,420px);gap:var(--gap);min-height:0}
   .cams{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
   .cam{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
   .cam img{display:block;width:100%;height:auto}
@@ -51,9 +51,9 @@
     padding:clamp(4px,.4vw,8px) clamp(8px,.7vw,14px);white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
   .roi.top .tag{bottom:auto;top:6px;left:6px;margin:0}
   .tag small{display:block;font:800 clamp(9px,.65vw,13px)/1.1 'Golos Text',sans-serif;letter-spacing:.08em;opacity:.75}
-  .tag b{display:block;font:900 clamp(12px,1.05vw,22px)/1.1 'Unbounded',sans-serif;letter-spacing:.02em}
+  .tag b{display:block;font:800 clamp(11px,.85vw,16px)/1.1 'Golos Text',sans-serif;letter-spacing:.03em}
   .timer{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;border-radius:6px;
-    padding:4px 8px;font-size:clamp(12px,1vw,20px);font-weight:700}
+    padding:3px 7px;font-size:clamp(11px,.8vw,15px);font-weight:700}
   .veh{position:absolute;border:2px dashed rgba(255,255,255,.55);border-radius:6px}
   .plate{display:inline-flex;align-items:stretch;background:#fff;color:#111;border:2px solid #111;border-radius:6px;
     font:800 clamp(14px,1.25vw,26px)/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
@@ -71,23 +71,23 @@
 
   /* ---------- o'ng panel ---------- */
   aside{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.3vw,26px)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,1vw,20px)}
   .k{font:700 clamp(10px,.75vw,14px)/1.2 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-  .big{font:900 clamp(40px,4.4vw,92px)/1 'Unbounded',sans-serif;white-space:nowrap;color:var(--yellow);margin-top:10px;font-variant-numeric:tabular-nums}
+  .big{font:800 clamp(30px,2.8vw,56px)/1 'Golos Text',sans-serif;white-space:nowrap;color:var(--yellow);margin-top:10px;font-variant-numeric:tabular-nums}
   .wait.ok .big{color:var(--green)}
-  .wsub{margin-top:10px;color:var(--muted);font-weight:600;font-size:clamp(13px,1vw,19px)}
+  .wsub{margin-top:8px;color:var(--muted);font-weight:600;font-size:clamp(12px,.85vw,16px)}
   .placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
     text-align:center;padding:20px;color:var(--muted);font-weight:600;font-size:clamp(14px,1.2vw,22px)}
   .placeholder i{width:14px;height:14px;border-radius:50%;background:var(--yellow);animation:pulse 1.4s infinite}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-  .mid{font:800 clamp(28px,2.6vw,52px)/1 'Unbounded',sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
+  .mid{font:800 clamp(22px,1.8vw,36px)/1 'Golos Text',sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
   .mid small{font-size:.45em;color:var(--muted);font-weight:700}
   .boxes{display:flex;flex-direction:column;gap:var(--gap)}
   .bx{display:flex;align-items:center;justify-content:space-between;gap:12px;border-left:6px solid var(--c)}
   .bx.busy{--c:var(--yellow)} .bx.free{--c:var(--green)} .bx.off{--c:#777}
-  .bx .n{font:800 clamp(16px,1.3vw,26px)/1.1 'Unbounded',sans-serif}
+  .bx .n{font:800 clamp(15px,1.05vw,20px)/1.1 'Golos Text',sans-serif}
   .bx .s{margin-top:5px;font-weight:700;font-size:clamp(12px,.95vw,18px);color:var(--c)}
-  .bx .t{font-size:clamp(26px,2.4vw,48px);font-weight:700}
+  .bx .t{font-size:clamp(20px,1.6vw,32px);font-weight:700}
   .bx.free .t{font-size:clamp(13px,1vw,18px);color:var(--muted);font-family:'Golos Text',sans-serif;text-align:right;max-width:14ch}
   .contact{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .contact a{color:var(--text);text-decoration:none;font-weight:700;font-size:clamp(14px,1.15vw,22px)}
@@ -97,7 +97,7 @@
   body.embed{min-height:0;padding:0;background:transparent}
   body.embed header,body.embed .contact{display:none}
   body.embed main{flex:none}
-  body.embed .big{font-size:clamp(36px,3.6vw,64px)}
+  body.embed .big{font-size:clamp(28px,2.4vw,44px)}
 
   @media (max-width:900px){
     main{grid-template-columns:1fr;align-content:start;flex:none}
@@ -264,15 +264,33 @@ async function poll(){
   } catch (e) { /* keyingi urinish */ }
 }
 
+/* Kamera: uzluksiz jonli video oqimi (MJPEG). Oqim uzilsa — 2 soniyada qayta ulanadi;
+   bir necha marta ulanmasa, vaqtincha rasm-rasm rejimiga o'tadi. */
+const streamErrors = {};
+function startStream(el){
+  const cam = el.dataset.cam, img = el.querySelector("[data-img]");
+  if ((streamErrors[cam] || 0) >= 3) { pollFrame(el); return; }
+  img.onerror = () => {
+    streamErrors[cam] = (streamErrors[cam] || 0) + 1;
+    setTimeout(() => startStream(el), 2000);
+  };
+  img.onload = () => { streamErrors[cam] = 0; };
+  img.src = `${RELAY}/api/oqim/${encodeURIComponent(cam)}?v=${VIEWER}&t=${Date.now()}`;
+}
+function pollFrame(el){
+  const img = el.querySelector("[data-img]");
+  const next = new Image();
+  next.onload = () => { img.src = next.src; };
+  next.src = `${RELAY}/api/kadr/${encodeURIComponent(el.dataset.cam)}.jpg?v=${VIEWER}&t=${Date.now()}`;
+}
 function refreshFrames(){
   if (!state || document.hidden) return;
   document.querySelectorAll(".cam").forEach(el => {
     const img = el.querySelector("[data-img]");
-    const next = new Image();
-    next.onload = () => { img.src = next.src; };
-    next.src = `${RELAY}/api/kadr/${encodeURIComponent(el.dataset.cam)}.jpg?v=${VIEWER}&t=${Date.now()}`;
+    if (!img.src || (streamErrors[el.dataset.cam] || 0) >= 3) startStream(el);
   });
 }
+function restartStreams(){ document.querySelectorAll(".cam").forEach(el => { streamErrors[el.dataset.cam] = 0; startStream(el); }); }
 
 /* Bosh sahifadagi iframe balandligini sahifa mazmuniga moslash */
 let lastH = 0;
@@ -289,10 +307,14 @@ document.getElementById("fs").onclick = () => {
 };
 
 poll();
-setInterval(poll, 2000);
+setInterval(poll, 1000);
 setInterval(refreshFrames, 2500);
+setInterval(restartStreams, 9 * 60 * 1000);  // server oqimni 10 daqiqada yopadi
 setInterval(draw, 1000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { poll(); refreshFrames(); } });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) document.querySelectorAll(".cam [data-img]").forEach(i => { i.onerror = null; i.removeAttribute("src"); });
+  else { poll(); restartStreams(); }
+});
 </script>
 </body>
 </html>
